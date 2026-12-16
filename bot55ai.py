@@ -398,8 +398,10 @@ class Bot55AI:
             # 1) gestión de salidas de la posición abierta (SL/TP por vela cerrada)
             self._check_exit(closed, obs)
             if not flat_done:
-                # 2) decisión de la IA (una sola vez por vela cerrada)
-                action = self.agent.decide(obs.state)
+                # 2) decisión de la IA (una sola vez por vela cerrada).
+                # Con posición abierta NO se explora: un CLOSE aleatorio de
+                # epsilon cerraba operaciones ganadoras a mitad de tendencia.
+                action = self.agent.decide(obs.state, allow_explore=not self.acct.position)
                 # HALT manual (p.ej. botón HALT del BOT DESK): no abrir nuevas entradas
                 if (self.state_dir / "HALT").exists() and not self.agent.is_paused() \
                         and action in (BUY, SELL):
