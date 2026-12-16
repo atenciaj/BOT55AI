@@ -329,7 +329,8 @@ class Bot55AI:
             done=True,
         )
         trade = {
-            "ts": int(ts_ms or _now_ms()), "symbol": self.cfg["symbol"], "side": pos["side"],
+            "ts": int(ts_ms or _now_ms()), "entry_ts": int(pos.get("entry_ts") or pos.get("entry_time") or 0),
+            "symbol": self.cfg["symbol"], "side": pos["side"],
             "qty": pos["qty"], "entry": pos["entry"], "exit": exit_price,
             "sl": pos["sl"], "tp": pos["tp"], "pnl": pnl, "rr": round(rr, 4),
             "reason": reason, "regime": obs.regime, "state": obs.state,
