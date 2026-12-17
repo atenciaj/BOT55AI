@@ -2,7 +2,7 @@
 
 ## 1. Resumen ejecutivo
 - Cuenta: **985.65 USDT** · 15 operaciones cerradas · acierto 46.7% · PF **0.89** · PnL **-3.09 USDT** · DD máx 1.63%.
-- Posición abierta: no · régimen bull_normal · estado 81 · ε 0.2319.
+- Posición abierta: no · régimen transition · estado 36 · ε 0.2319.
 - Cambios: **ninguno** (ninguna variante superó al baseline en train y test).
 - Backtest: 12959 velas 5m (2026-11-03 → 2026-12-17); corte train/test 2026-12-02T05:50 UTC.
 
@@ -88,8 +88,8 @@ Criterio de aceptación: mejora de PF y PnL en **train y test** frente al baseli
 ## 6. Cambios y verificación
 - Modo: REAL.
 - Config aplicada: {}
-- Tests: OK — ['Ran 25 tests in 1.561s', '', 'OK']
-- Git: commit ab82c88 · push NO (fatal: could not read Username for 'https://github.com': terminal prompts disabled)
+- Tests: OK — ['Ran 25 tests in 1.727s', '', 'OK']
+- Git: commit local OK · push NO (fatal: could not read Username for 'https://github.com': terminal prompts disabled)
 - Reinicio: no requerido
 
 ## 7. Próximos pasos / hipótesis a vigilar
