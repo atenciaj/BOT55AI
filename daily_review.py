@@ -580,7 +580,17 @@ def git_commit_push(files: list[str], message: str, push: bool = True) -> dict:
         return out
     if not push or not out["committed"]:
         return out
+    p = git_push()
+    out["pushed"] = p["pushed"]
+    out["push_error"] = p.get("push_error")
+    return out
+
+
+def git_push() -> dict:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    out = {"pushed": False, "push_error": None}
     try:
         if token:
             url = f"https://x-access-token:{token}@github.com/atenciaj/Bot55AI.git"
@@ -799,7 +809,7 @@ def build_report(live: dict, bt: dict | None, cfg: dict, decision: dict, tests: 
     L.append(f"- Modo: {'DRY-RUN (sin aplicar)' if dry_run else 'REAL'}.")
     L.append(f"- Config aplicada: {json.dumps(decision.get('overrides') or {}, ensure_ascii=False)}")
     L.append(f"- Tests: {'OK' if tests.get('ok') else 'FALLAN'} — {tests.get('tail')}")
-    L.append(f"- Git: commit {git.get('commit') or '—'} · push {'OK' if git.get('pushed') else 'NO'} "
+    L.append(f"- Git: {'commit local OK' if git.get('commit') else 'sin commit'} · push {'OK' if git.get('pushed') else 'NO'} "
              f"{('(' + str(git.get('push_error') or git.get('commit_error')) + ')') if not git.get('pushed') and (git.get('push_error') or git.get('commit_error')) else ''}")
     L.append(f"- Reinicio: {restart.get('status')}")
     L.append("")
@@ -927,6 +937,16 @@ def main() -> int:
             "date": day, "dry_run": False, "live": live, "backtest": bt,
             "decision": decision, "tests": tests, "git": git, "restart": restart,
         }, ensure_ascii=False, default=str), encoding="utf-8")
+        if git.get("committed"):
+            try:
+                subprocess.run(["git", "add", "reports"], cwd=str(ROOT), capture_output=True, timeout=30)
+                subprocess.run(["git", "-c", "user.name=Hermes", "-c", "user.email=hermes@local",
+                                "commit", "--amend", "--no-edit"], cwd=str(ROOT),
+                               capture_output=True, timeout=60)
+                if not args.no_push:
+                    git_push()
+            except Exception:  # noqa: BLE001
+                pass
     print(report)
     return 0
 

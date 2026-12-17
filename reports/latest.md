@@ -89,8 +89,8 @@ Criterio de aceptación: mejora de PF y PnL en **train y test** frente al baseli
 - Modo: REAL.
 - Config aplicada: {}
 - Tests: OK — ['Ran 25 tests in 1.561s', '', 'OK']
-- Git: commit — · push NO 
-- Reinicio: pendiente
+- Git: commit ab82c88 · push NO (fatal: could not read Username for 'https://github.com': terminal prompts disabled)
+- Reinicio: no requerido
 
 ## 7. Próximos pasos / hipótesis a vigilar
 - Seguir comparando cada día el forward con el backtest; si el PF forward cae por debajo de 0.85 durante 3 revisiones seguidas, replantear la exploración y el sizing.

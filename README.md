@@ -134,6 +134,32 @@ python3 -m unittest discover -s tests -v    # 18/18 OK
 - Requiere conexión a `fapi.binance.com` para velas y a testnet para órdenes.
 - `state/` no se versiona: la Q-Table y la cuenta viven ahí.
 
+## Revisión diaria automática (00:00 UTC)
+
+`daily_review.py` es la automatización diaria de BOT55AI (cron de Hermes a las 00:00 UTC).
+Cada día:
+
+1. Revisa **todas** las operaciones de `state/trades.jsonl`: métricas, por régimen, lado, motivo y estado Q; separa entradas por exploración (`q_action=0`) de las aprendidas; cuenta los vetos por comisiones del log; lee la Q-Table viva.
+2. Descarga 45 días de velas 5m de Binance (caché incremental en `state/btcache_btc5m.json`) y simula el bot real sobre ellas.
+3. Prueba variantes de configuración en **train (65 %) y test (35 %)**: `explore_with_trend_only`, `block_countertrend`, `max_fee_r` (0.35/0.50), escalas de SL/TP (0.85/1.15) y regímenes negativos detectados **solo en train** (`skip_regimes`).
+4. Solo aplica a `config.json` una variante que mejore al baseline en PF y PnL **en train y en test** (≥15 ops test). Si ninguna cumple, no toca la configuración.
+5. Pasa los tests, escribe el informe en `reports/daily/AAAA-MM-DD.md` (+ `reports/latest.md`), hace commit y empuja a GitHub (`atenciaj/Bot55AI`). El push usa `GITHUB_TOKEN` (o `GH_TOKEN`) si está en el entorno; si falta, el commit queda local y el informe lo indica.
+6. Si cambió la configuración y el bot está plano, lo reinicia para aplicar el cambio; si hay posición abierta crea `state/PENDING_RESTART` y se reinicia en la siguiente revisión con el bot plano.
+
+```bash
+python3 daily_review.py              # ciclo real (lo que corre el cron)
+python3 daily_review.py --dry-run    # analiza y backtestea sin aplicar/commit
+python3 daily_review.py --days 60    # otra ventana de datos
+```
+
+Config nueva relacionada (todas por defecto neutras): `ai.explore_with_trend_only`,
+`ai.block_countertrend`, `ai.skip_regimes`, `ai.sl_scale`, `ai.tp_scale`.
+
+> Para que la carga a GitHub funcione, añade en hPanel la variable de entorno
+> `GITHUB_TOKEN` (fine-grained PAT con permiso Contents: read/write sobre
+> `atenciaj/Bot55AI`) y reinicia el servicio de Hermes si hace falta. Nunca se
+> guarda en el repo ni se imprime en los informes.
+
 ## Docker
 
 ```bash
