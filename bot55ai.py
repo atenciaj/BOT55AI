@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT))
 
 from qlearn55 import (  # noqa: E402
     BUY, CLOSE, HOLD, SELL, N_ACTIONS, N_STATES, QAgent, Observation, RiskGuard,
+    REGIME_PARAMS,
 )
 from exchange55 import (  # noqa: E402
     BinanceFutures, ExchangeError, fetch_klines, load_dotenv, testnet_keys_from_env,
@@ -53,6 +54,8 @@ DEFAULT_CONFIG: dict = {
         "epsilon_start": 0.90, "epsilon_min": 0.05, "epsilon_decay": 0.995,
         "loss_weight": 1.5, "quality_rr": 1.5, "quality_bonus": 1.25,
         "lookback": 100,
+        "explore_with_trend_only": False, "block_countertrend": False,
+        "skip_regimes": [], "sl_scale": 1.0, "tp_scale": 1.0,
     },
     "risk": {
         "drawdown_pct": 0.10, "min_trades": 30,
@@ -128,6 +131,13 @@ def validate_config(cfg: dict) -> dict:
     if not (1 <= int(ai["lookback"]) <= 500):
         raise ValueError("ai.lookback entre 1 y 500")
     ai["lookback"] = int(ai["lookback"])
+    ai["explore_with_trend_only"] = bool(ai.get("explore_with_trend_only", False))
+    ai["block_countertrend"] = bool(ai.get("block_countertrend", False))
+    ai["skip_regimes"] = [str(x) for x in (ai.get("skip_regimes") or []) if str(x) in REGIME_PARAMS]
+    ai["sl_scale"] = float(ai.get("sl_scale", 1.0))
+    ai["tp_scale"] = float(ai.get("tp_scale", 1.0))
+    if not (0.5 <= ai["sl_scale"] <= 2.0) or not (0.5 <= ai["tp_scale"] <= 2.0):
+        raise ValueError("ai.sl_scale y ai.tp_scale deben estar entre 0.5 y 2.0")
     r = out["risk"]
     for k in ("drawdown_pct", "min_win_rate", "min_profit_factor"):
         r[k] = float(r[k])
@@ -257,8 +267,8 @@ class Bot55AI:
         side = "LONG" if action == BUY else "SHORT"
         params = self.agent.regime_params(obs.regime)
         atr_v = float(obs.detail.get("atr") or price * 0.005)
-        sl_dist = atr_v * params["sl_mult"]
-        tp_dist = atr_v * params["tp_mult"]
+        sl_dist = atr_v * params["sl_mult"] * float(self.cfg["ai"].get("sl_scale", 1.0))
+        tp_dist = atr_v * params["tp_mult"] * float(self.cfg["ai"].get("tp_scale", 1.0))
         risk_usdt = self.acct.equity * self.cfg["risk_per_trade_pct"] / 100.0 * params["lot_mult"]
         qty = risk_usdt / sl_dist if sl_dist > 0 else 0.0
         max_notional = self.acct.equity * self.cfg["leverage"]
@@ -401,7 +411,22 @@ class Bot55AI:
                 # 2) decisión de la IA (una sola vez por vela cerrada).
                 # Con posición abierta NO se explora: un CLOSE aleatorio de
                 # epsilon cerraba operaciones ganadoras a mitad de tendencia.
-                action = self.agent.decide(obs.state, allow_explore=not self.acct.position)
+                explore_actions = None
+                if not self.acct.position and c["ai"].get("explore_with_trend_only"):
+                    if obs.regime.startswith("bull_"):
+                        explore_actions = [BUY]
+                    elif obs.regime.startswith("bear_"):
+                        explore_actions = [SELL]
+                    else:
+                        explore_actions = []
+                action = self.agent.decide(obs.state, allow_explore=not self.acct.position,
+                                           explore_actions=explore_actions)
+                if c["ai"].get("block_countertrend"):
+                    if (action == BUY and obs.regime.startswith("bear_")) or \
+                       (action == SELL and obs.regime.startswith("bull_")):
+                        action = HOLD
+                if action in (BUY, SELL) and obs.regime in c["ai"].get("skip_regimes", []):
+                    action = HOLD
                 # HALT manual (p.ej. botón HALT del BOT DESK): no abrir nuevas entradas
                 if (self.state_dir / "HALT").exists() and not self.agent.is_paused() \
                         and action in (BUY, SELL):

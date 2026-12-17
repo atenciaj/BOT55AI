@@ -528,11 +528,21 @@ class QAgent:
 
     # -- decisión ----------------------------------------------------------
     def decide(self, state: int, *, training: bool = True,
-               allow_explore: bool = True) -> int:
-        """Devuelve 0..3. Si el bot está en auto-pausa, siempre HOLD."""
+               allow_explore: bool = True,
+               explore_actions: list[int] | None = None) -> int:
+        """Devuelve 0..3. Si el bot está en auto-pausa, siempre HOLD.
+
+        explore_actions: si se da una lista, la exploración epsilon solo elige
+        entre esas acciones ([] = no explora y devuelve HOLD). Se usa para no
+        abrir entradas aleatorias contra la tendencia.
+        """
         if self.guard.paused:
             return HOLD
         if training and allow_explore and self.rng.random() < self.epsilon:
+            if explore_actions is not None:
+                if not explore_actions:
+                    return HOLD
+                return self.rng.choice(list(explore_actions))
             return self.rng.randrange(N_ACTIONS)
         row = self.q[state]
         best = max(range(N_ACTIONS), key=lambda a: row[a])

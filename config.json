@@ -17,7 +17,12 @@
     "loss_weight": 1.5,
     "quality_rr": 1.5,
     "quality_bonus": 1.25,
-    "lookback": 100
+    "lookback": 100,
+    "explore_with_trend_only": false,
+    "block_countertrend": false,
+    "skip_regimes": [],
+    "sl_scale": 1.0,
+    "tp_scale": 1.0
   },
   "risk": {
     "drawdown_pct": 0.1,
