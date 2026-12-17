@@ -27,6 +27,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import math
 import os
@@ -833,6 +834,13 @@ def main() -> int:
     args = ap.parse_args()
 
     os.chdir(ROOT)
+    # evita dos revisiones simultáneas (cron + manual): una sola escribe config/git
+    lock_fp = (STATE / "daily_review.lock").open("w", encoding="utf-8")
+    try:
+        fcntl.flock(lock_fp, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("Otra revisión de BOT55AI está en curso; este proceso sale sin tocar nada.")
+        return 0
     cfg_path = ROOT / "config.json"
     cfg = load_config(cfg_path)
     day = now_utc().strftime("%Y-%m-%d")
