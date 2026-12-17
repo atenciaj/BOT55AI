@@ -18,7 +18,7 @@
     "quality_rr": 1.5,
     "quality_bonus": 1.25,
     "lookback": 100,
-    "explore_with_trend_only": false,
+    "explore_with_trend_only": true,
     "block_countertrend": false,
     "skip_regimes": [],
     "sl_scale": 1.0,
@@ -31,5 +31,5 @@
     "min_profit_factor": 0.8
   },
   "state_dir": "state",
-  "max_fee_r": 0.25
+  "max_fee_r": 0.35
 }
