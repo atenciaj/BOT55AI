@@ -807,7 +807,9 @@ def build_report(live: dict, bt: dict | None, cfg: dict, decision: dict, tests: 
                      f"{fmt(te['pf'])} | {fmt(te['pnl'])} | {te['max_dd_pct']}% | {fu['n']} | {fmt(fu['pnl'])} | {verdict} |")
         L.append("")
     L.append("## 6. Cambios y verificación")
-    L.append(f"- Modo: {'DRY-RUN (sin aplicar)' if dry_run else 'REAL'}.")
+    _mode = ('DRY-RUN (sin aplicar)' if dry_run else
+             ('REVIEW-ONLY (bot congelado)' if str(decision.get('note') or '').startswith('review-only') else 'REAL'))
+    L.append(f"- Modo: {_mode}.")
     L.append(f"- Config aplicada: {json.dumps(decision.get('overrides') or {}, ensure_ascii=False)}")
     L.append(f"- Tests: {'OK' if tests.get('ok') else 'FALLAN'} — {tests.get('tail')}")
     L.append(f"- Git: {'commit local OK' if git.get('commit') else 'sin commit'} · push {'OK' if git.get('pushed') else 'NO'} "
@@ -829,6 +831,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="BOT55AI daily review & optimizer")
     ap.add_argument("--days", type=int, default=45)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--review-only", action="store_true",
+                    help="solo informe/backtest; no aplica config ni reinicia el bot (congelado)")
     ap.add_argument("--no-push", action="store_true")
     ap.add_argument("--no-restart", action="store_true")
     args = ap.parse_args()
@@ -862,7 +866,7 @@ def main() -> int:
     decision: dict = {"chosen": None, "overrides": {}, "note": None}
     if bt:
         chosen = bt.get("chosen")
-        if chosen and not args.dry_run:
+        if chosen and not args.dry_run and not args.review_only:
             overrides = chosen.get("overrides") or {}
             # solo palancas permitidas
             allowed_ai = {"explore_with_trend_only", "block_countertrend",
@@ -890,7 +894,8 @@ def main() -> int:
                 decision["note"] = "variante sin palancas aplicables"
         elif chosen:
             decision = {"chosen": chosen, "overrides": chosen.get("overrides") or {},
-                        "note": "dry-run: no aplicado"}
+                        "note": ("review-only: no aplicado (bot congelado)" if args.review_only
+                                 else "dry-run: no aplicado")}
         else:
             decision["note"] = "ninguna variante cumplió el criterio train+test"
 
@@ -927,14 +932,17 @@ def main() -> int:
     restart = {"status": "dry-run"}
     if not args.dry_run:
         changed = bool(decision.get("overrides"))
-        if not args.no_restart:
+        if args.review_only:
+            restart = {"status": "omitido (review-only)"}
+        elif not args.no_restart:
             restart = restart_bot_if_needed(changed, cfg_path)
         else:
             restart = {"status": "omitido (--no-restart)"}
         git = git_commit_push(
             ["config.json", "daily_review.py", "qlearn55.py", "bot55ai.py", "tests",
              "reports/daily", "reports/latest.md", "reports/INDEX.md", "README.md"],
-            f"BOT55AI revision diaria {day}: {decision['chosen']['name'] if decision.get('chosen') else 'sin cambios'}",
+            f"BOT55AI revision diaria {day}: "
+            f"{decision['chosen']['name'] if (decision.get('chosen') and decision.get('overrides')) else ('review-only' if args.review_only else 'sin cambios')}",
             push=not args.no_push,
         )
         # reescribir el informe con el estado final de git/reinicio
