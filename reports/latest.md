@@ -90,8 +90,8 @@ Criterio de aceptación: mejora de PF y PnL en **train y test** frente al baseli
 - Modo: REVIEW-ONLY (bot congelado).
 - Config aplicada: {"ai": {"skip_regimes": ["bull_normal"]}}
 - Tests: OK — ['Ran 25 tests in 3.301s', '', 'OK']
-- Git: sin commit · push NO 
-- Reinicio: pendiente
+- Git: commit local OK · push OK 
+- Reinicio: omitido (review-only)
 
 ## 7. Próximos pasos / hipótesis a vigilar
 - Seguir comparando cada día el forward con el backtest; si el PF forward cae por debajo de 0.85 durante 3 revisiones seguidas, replantear la exploración y el sizing.
