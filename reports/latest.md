@@ -1,94 +1,98 @@
-# BOT55AI · Revisión diaria 2026-12-22 (00:00 UTC)
+# BOT55AI · Revisión diaria 2026-12-23 (00:00 UTC)
 
 ## 1. Resumen ejecutivo
-- Cuenta: **984.96 USDT** · 50 operaciones cerradas · acierto 44.0% · PF **0.96** · PnL **-3.78 USDT** · DD máx 2.21%.
-- Posición abierta: no · régimen transition · estado 77 · ε 0.1946.
-- Cambio aplicado: **skip_bull_calm** — no abrir nuevas entradas en bull_calm (negativo en train).
-- Backtest: 12959 velas 5m (2026-11-07 → 2026-12-21); corte train/test 2026-12-06T10:20 UTC.
+- Cuenta: **962.28 USDT** · 58 operaciones cerradas · acierto 39.7% · PF **0.79** · PnL **-26.46 USDT** · DD máx 3.97%.
+- Posición abierta: no · régimen bull_volatile · estado 91 · ε 0.1869.
+- Cambio aplicado: **skip_bull_normal** — no abrir nuevas entradas en bull_normal (negativo en train).
+- Backtest: 12959 velas 5m (2026-11-08 → 2026-12-22); corte train/test 2026-12-07T10:20 UTC.
 
 ## 2. Operaciones en vivo
-- Totales: n=50, ganadas=22, acierto=44.0%, PF=0.96, PnL=-3.78, media=-0.076/op, DD=2.21%.
-- **Exploración (q_action=0)**: n=12, PnL=16.91, acierto=58.3%.
-- **Aprendidas (q_action≠0)**: n=38, PnL=-20.69, acierto=39.5%.
+- Totales: n=58, ganadas=23, acierto=39.7%, PF=0.79, PnL=-26.46, media=-0.456/op, DD=3.97%.
+- **Exploración (q_action=0)**: n=13, PnL=13.27, acierto=53.8%.
+- **Aprendidas (q_action≠0)**: n=45, PnL=-39.73, acierto=35.6%.
 - **Contra-tendencia** (SHORT en bull_* o LONG en bear_*): n=3, PnL=-4.84, acierto=33.3%.
-- Vetos por comisiones (max_fee_r): **34** entradas omitidas en el log.
+- Vetos por comisiones (max_fee_r): **46** entradas omitidas en el log.
 
 ### Por régimen (peor primero)
 | Régimen | n | PnL | Acierto |
 |---|---:|---:|---:|
-| transition | 14 | -33.51 | 14.3% |
-| bull_normal | 2 | -7.08 | 0.0% |
+| transition | 18 | -49.71 | 11.1% |
+| bull_normal | 4 | -14.38 | 0.0% |
 | volatile_range | 7 | -3.77 | 42.9% |
 | bull_calm | 1 | 1.39 | 100.0% |
 | quiet_range | 4 | 5.84 | 50.0% |
 | bear_volatile | 15 | 10.83 | 53.3% |
-| bull_volatile | 7 | 22.52 | 85.7% |
+| bull_volatile | 9 | 23.34 | 77.8% |
 
 ### Por lado / motivo
 | Lado | n | PnL | Acierto | | Motivo | n | PnL | Acierto |
 |---|---:|---:|---:|---|---|---:|---:|---:|
-| SHORT | 28 | -33.37 | 28.6% | | stop_loss | 27 | -97.7 | 0.0% |
-| LONG | 22 | 29.6 | 63.6% | | signal_close | 3 | 1.87 | 66.7% |
-|  |  |  | % | | take_profit | 20 | 92.05 | 100.0% |
+| SHORT | 31 | -45.98 | 25.8% | | stop_loss | 34 | -124.62 | 0.0% |
+| LONG | 27 | 19.52 | 55.6% | | signal_close | 3 | 1.87 | 66.7% |
+|  |  |  | % | | take_profit | 21 | 96.28 | 100.0% |
 
 ### Últimas operaciones
 | Entrada (UTC) | Lado | Régimen | Estado | Entrada | Salida | PnL | Motivo | q_action |
 |---|---|---|---:|---:|---:|---:|---|---:|
-| 12-21 00:55 | SHORT | bear_volatile | 18 | 45,972.70 | 46,149.09 | -3.75 | stop_loss | -0.289 |
-| 12-21 02:24 | SHORT | bear_volatile | 21 | 46,073.60 | 45,752.00 | 4.23 | take_profit | 0.000 |
-| 12-21 02:45 | SHORT | bear_volatile | 20 | 45,848.90 | 45,518.82 | 4.27 | take_profit | -0.682 |
-| 12-21 03:10 | SHORT | transition | 53 | 45,705.20 | 45,919.58 | -3.63 | stop_loss | -0.356 |
-| 12-21 11:59 | SHORT | transition | 68 | 45,140.20 | 45,306.87 | -3.79 | stop_loss | 0.085 |
-| 12-21 14:25 | SHORT | bear_volatile | 20 | 45,018.90 | 44,678.26 | 4.29 | take_profit | -1.060 |
-| 12-21 14:45 | SHORT | bear_volatile | 22 | 44,699.10 | 44,931.08 | -3.55 | stop_loss | -0.529 |
-| 12-21 15:45 | LONG | volatile_range | 93 | 45,088.90 | 45,322.30 | 2.99 | take_profit | 0.210 |
 | 12-21 16:50 | LONG | volatile_range | 71 | 45,370.10 | 45,216.67 | -3.86 | stop_loss | 0.504 |
 | 12-21 17:10 | LONG | volatile_range | 16 | 45,127.40 | 44,943.27 | -3.69 | stop_loss | 0.362 |
+| 12-22 02:45 | LONG | bull_volatile | 98 | 45,530.80 | 45,854.02 | 4.23 | take_profit | -0.036 |
+| 12-22 03:55 | LONG | bull_normal | 91 | 45,783.10 | 45,588.44 | -3.66 | stop_loss | 0.177 |
+| 12-22 06:05 | SHORT | transition | 33 | 44,767.30 | 44,983.17 | -3.57 | stop_loss | -0.759 |
+| 12-22 08:45 | LONG | bull_normal | 92 | 45,488.90 | 45,296.07 | -3.64 | stop_loss | 0.000 |
+| 12-22 15:55 | LONG | transition | 46 | 45,496.80 | 45,295.52 | -3.60 | stop_loss | -0.128 |
+| 12-22 16:15 | SHORT | transition | 46 | 45,244.10 | 45,386.57 | -4.50 | stop_loss | 0.640 |
+| 12-22 16:30 | SHORT | transition | 97 | 45,302.60 | 45,437.40 | -4.54 | stop_loss | 0.258 |
+| 12-22 20:30 | LONG | bull_volatile | 99 | 46,587.60 | 46,322.64 | -3.40 | stop_loss | 0.225 |
 
 ## 3. Q-Table viva
-- Filas con memoria: 20/100 · celdas no nulas: 30 · ε=0.1946 · episodios=73.
+- Filas con memoria: 21/100 · celdas no nulas: 31 · ε=0.1869 · episodios=81.
 - Filas más marcadas (HOLD, BUY, SELL, CLOSE):
-  - estado 20: [0.0, -0.283, -0.759, 0.0]
+  - estado 20: [0.0, -0.283, -0.966, 0.0]
   - estado 22: [0.0, -0.163, -0.695, 0.0]
-  - estado 46: [0.0, -0.309, 0.64, 0.0]
   - estado 21: [0.0, -0.021, -0.606, 0.0]
   - estado 15: [0.0, -0.271, -0.55, 0.0]
+  - estado 98: [0.0, -0.4, -0.158, 0.0]
   - estado 87: [0.0, 0.362, 0.0, 0.0]
   - estado 10: [0.0, 0.0, 0.358, 0.0]
   - estado 48: [0.0, -0.126, -0.313, 0.0]
 
 ## 4. Conjeturas automáticas
 - Las operaciones contra el régimen dominante acumulan -4.84 USDT en 3 ops; candidato: `block_countertrend`.
-- Hay 34 entradas vetadas por comisiones (max_fee_r=0.35): si el edge bruto es positivo, relajar max_fee_r podría aumentar muestra; se prueba en backtest.
-- Peor régimen en vivo: transition (14 ops, -33.51 USDT).
+- Hay 46 entradas vetadas por comisiones (max_fee_r=0.35): si el edge bruto es positivo, relajar max_fee_r podría aumentar muestra; se prueba en backtest.
+- Peor régimen en vivo: transition (18 ops, -49.71 USDT).
 
 ## 5. Backtests (simulador fiel, 45 días 5m)
 Criterio de aceptación: mejora de PF y PnL en **train y test** frente al baseline, ≥15 ops en test, y PnL total superior. Todo lo demás se rechaza.
 
 | Variante | n train | PF train | PnL train | n test | PF test | PnL test | DD test | n full | PnL full | Veredicto |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| base | 250 | 0.94 | -35.25 | 135 | 0.71 | -104.85 | 13.8% | 385 | -140.10 | BASE |
-| explore_trend | 250 | 0.94 | -35.25 | 135 | 0.71 | -104.85 | 13.8% | 385 | -140.10 | no |
-| block_countertrend | 250 | 0.94 | -35.25 | 135 | 0.71 | -104.85 | 13.8% | 385 | -140.10 | no |
-| fee_0.35 | 250 | 0.94 | -35.25 | 135 | 0.71 | -104.85 | 13.8% | 385 | -140.10 | no |
-| fee_0.50 | 320 | 0.72 | -225.99 | 133 | 0.77 | -69.57 | 8.4% | 453 | -295.55 | no |
-| trend+block | 250 | 0.94 | -35.25 | 135 | 0.71 | -104.85 | 13.8% | 385 | -140.10 | no |
-| trend+fee0.35 | 250 | 0.94 | -35.25 | 135 | 0.71 | -104.85 | 13.8% | 385 | -140.10 | no |
-| block+fee0.35 | 250 | 0.94 | -35.25 | 135 | 0.71 | -104.85 | 13.8% | 385 | -140.10 | no |
-| sl_0.85 | 232 | 0.94 | -31.39 | 116 | 0.69 | -95.57 | 13.84% | 348 | -126.97 | no |
-| tp_0.85 | 265 | 0.90 | -59.21 | 122 | 0.77 | -70.56 | 8.89% | 387 | -129.77 | no |
-| sl_1.15 | 247 | 0.82 | -103.30 | 124 | 0.74 | -73.54 | 9.15% | 371 | -176.83 | no |
-| tp_1.15 | 222 | 0.88 | -63.08 | 116 | 0.80 | -61.20 | 8.52% | 338 | -124.28 | no |
-| skip_bear_volatile | 114 | 0.70 | -105.79 | 97 | 0.95 | -11.42 | 5.8% | 211 | -117.21 | no |
-| skip_bull_volatile | 215 | 0.77 | -123.67 | 110 | 0.78 | -65.01 | 8.48% | 325 | -188.67 | no |
-| skip_transition | 247 | 0.96 | -21.43 | 131 | 0.79 | -73.39 | 8.94% | 378 | -94.82 | PASA |
-| skip_bull_calm | 244 | 1.01 | 6.06 | 118 | 0.87 | -36.36 | 6.96% | 362 | -30.31 | PASA |
-| skip_bad_all | 66 | 0.68 | -85.92 | 76 | 0.82 | -47.63 | 7.05% | 142 | -133.55 | no |
+| base | 266 | 0.79 | -136.69 | 116 | 0.69 | -76.46 | 8.57% | 382 | -213.15 | BASE |
+| explore_trend | 266 | 0.79 | -136.69 | 116 | 0.69 | -76.46 | 8.57% | 382 | -213.15 | no |
+| block_countertrend | 266 | 0.79 | -136.69 | 116 | 0.69 | -76.46 | 8.57% | 382 | -213.15 | no |
+| fee_0.35 | 266 | 0.79 | -136.69 | 116 | 0.69 | -76.46 | 8.57% | 382 | -213.15 | no |
+| fee_0.50 | 322 | 0.70 | -249.03 | 125 | 0.81 | -51.54 | 6.48% | 447 | -300.57 | no |
+| trend+block | 266 | 0.79 | -136.69 | 116 | 0.69 | -76.46 | 8.57% | 382 | -213.15 | no |
+| trend+fee0.35 | 266 | 0.79 | -136.69 | 116 | 0.69 | -76.46 | 8.57% | 382 | -213.15 | no |
+| block+fee0.35 | 266 | 0.79 | -136.69 | 116 | 0.69 | -76.46 | 8.57% | 382 | -213.15 | no |
+| sl_0.85 | 249 | 0.78 | -140.25 | 105 | 0.58 | -105.54 | 12.78% | 354 | -245.78 | no |
+| tp_0.85 | 288 | 0.91 | -58.57 | 114 | 0.67 | -86.78 | 9.64% | 402 | -145.35 | no |
+| sl_1.15 | 260 | 0.84 | -98.57 | 125 | 0.92 | -21.15 | 4.17% | 385 | -119.71 | PASA |
+| tp_1.15 | 241 | 0.78 | -140.68 | 112 | 0.50 | -140.61 | 14.34% | 353 | -281.28 | no |
+| skip_bear_volatile | 147 | 0.70 | -138.35 | 82 | 1.15 | 26.43 | 3.16% | 229 | -111.91 | no |
+| skip_bull_volatile | 232 | 0.86 | -84.21 | 94 | 0.60 | -99.25 | 11.65% | 326 | -183.46 | no |
+| skip_bear_normal | 254 | 0.76 | -149.39 | 118 | 0.89 | -25.43 | 4.85% | 372 | -174.82 | no |
+| skip_bull_normal | 243 | 0.99 | -6.61 | 113 | 0.89 | -28.40 | 4.77% | 356 | -35.01 | PASA |
+| skip_transition | 259 | 0.83 | -112.10 | 115 | 0.76 | -62.59 | 8.1% | 374 | -174.69 | PASA |
+| skip_bull_calm | 250 | 0.81 | -113.26 | 104 | 0.54 | -117.79 | 13.15% | 354 | -231.05 | no |
+| skip_bear_calm | 260 | 0.84 | -99.55 | 117 | 0.76 | -60.63 | 7.02% | 377 | -160.18 | PASA |
+| skip_quiet_range | 265 | 0.82 | -113.91 | 112 | 0.70 | -76.35 | 9.68% | 377 | -190.26 | PASA |
+| skip_bad_all | 0 | — | 0.00 | 0 | — | 0.00 | 0.0% | 0 | 0.00 | no |
 
 ## 6. Cambios y verificación
 - Modo: REVIEW-ONLY (bot congelado).
-- Config aplicada: {"ai": {"skip_regimes": ["bull_calm"]}}
-- Tests: OK — ['Ran 25 tests in 5.227s', '', 'OK']
+- Config aplicada: {"ai": {"skip_regimes": ["bull_normal"]}}
+- Tests: OK — ['Ran 25 tests in 4.917s', '', 'OK']
 - Git: commit local OK · push OK 
 - Reinicio: omitido (review-only)
 
